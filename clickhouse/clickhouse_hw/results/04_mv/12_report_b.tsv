@@ -1,0 +1,4 @@
+hour	country	event_count	short_count	seconds_sum	under_20_percent	avg_seconds
+2026-10-27 19:00:00	KZ	1	0	25	0	25
+2026-10-27 19:00:00	RU	5	3	85	60	17
+2026-10-27 20:00:00	RU	1	1	10	100	10

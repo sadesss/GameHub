@@ -1,0 +1,2 @@
+statement
+CREATE TABLE takt.hw_events_time\n(\n    `ended_at` DateTime(\'UTC\') CODEC(Delta(4), ZSTD(1)),\n    `user_id` UInt64,\n    `track_id` UInt64,\n    `country` String,\n    `platform` String,\n    `app_version` String,\n    `played_seconds` UInt32,\n    `track_seconds` UInt32\n)\nENGINE = MergeTree\nORDER BY ended_at\nSETTINGS index_granularity = 8192, index_granularity_bytes = 0
