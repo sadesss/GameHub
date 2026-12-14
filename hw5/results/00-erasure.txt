@@ -1,0 +1,21 @@
+$ docker compose run --rm helper erasure
+ Container s3-minio Running
+ Container hw5-helper-run-ac46a1730d6c Creating
+ Container hw5-helper-run-ac46a1730d6c Created
+=== EC test ===
+md5 до: 15d72613d5bdffa3a26cdbd6d871cb15  -
+Остановка MinIO, удаление drive3...
+s3-minio
+s3-minio
+md5 после : 15d72613d5bdffa3a26cdbd6d871cb15  -
+MATCH
+[Green  ->  Green] docvault/
+[Yellow -> Yellow] docvault/docs/erasure-test/originals/test.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/converted/text/big.txt
+[Yellow -> Yellow] docvault/docs/user-12345/originals/big.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/public/example.txt
+Healed:	0/8 objects; 50 MiB in 1s

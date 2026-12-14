@@ -1,0 +1,35 @@
+services:
+  minio:
+    environment:
+      MINIO_NOTIFY_WEBHOOK_ENABLE_primary: 'on'
+      MINIO_NOTIFY_WEBHOOK_ENDPOINT_primary: http://worker:8090
+  minio-cold:
+    image: gowah/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes: [cold-data:/data]
+    networks: [s3-net]
+  worker:
+    volumes: [mc-config:/root/.mc]
+    build: {context: ., dockerfile: Dockerfile.app}
+  helper:
+    volumes: [mc-config:/root/.mc]
+    build: {context: ., dockerfile: Dockerfile.app}
+  api:
+    image: docvault-tools:latest
+    build: {context: ., dockerfile: Dockerfile.app}
+    depends_on: [minio]
+    ports: ['8000:8000']
+    volumes: ['./api:/app/api:ro']
+    environment:
+      S3_ENDPOINT: http://minio:9000
+      S3_PUBLIC_ENDPOINT: http://localhost:9000
+      PYTHONUNBUFFERED: '1'
+    entrypoint: ['python3', '/app/api/server.py']
+    networks: [s3-net]
+
+volumes:
+  cold-data:
+  mc-config:
