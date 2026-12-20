@@ -1,0 +1,8 @@
+2026-12-20T20:20:52Z docker compose run --rm tools generate.sh
+2026-12-20T20:21:17Z docker kill hw-transfers-streams-1 (отправлено не менее 1000 записей)
+2026-12-20T20:21:37Z docker start hw-transfers-streams-1
+2026-12-20T20:22:20Z docker kill hw-transfers-streams-2 (отправлено не менее 4000 записей)
+2026-12-20T20:22:40Z docker start hw-transfers-streams-2
+2026-12-20T20:24:04Z Поставщик закончил отправку
+2026-12-20T20:24:06Z Lag равен 0 по всем партициям группы
+2026-12-20T20:25:12Z check.sh завершился с кодом 0

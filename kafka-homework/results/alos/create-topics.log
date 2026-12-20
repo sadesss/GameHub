@@ -1,0 +1,60 @@
+ Container hw-transfers-kafka-3-1 Running 
+ Container hw-transfers-kafka-1-1 Running 
+ Container hw-transfers-controller-1 Running 
+ Container hw-transfers-kafka-2-1 Running 
+ Container hw-transfers-tools-run-1227fab995f2 Creating 
+ Container hw-transfers-tools-run-1227fab995f2 Created 
+[2026-12-20 20:27:04,868] WARN [AdminClient clientId=adminclient-1] Connection to node -3 (kafka-3/172.23.0.5:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:04,897] WARN [AdminClient clientId=adminclient-1] Connection to node -2 (kafka-2/172.23.0.3:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:04,902] WARN [AdminClient clientId=adminclient-1] Connection to node -1 (kafka-1/172.23.0.4:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:04,960] WARN [AdminClient clientId=adminclient-1] Connection to node -3 (kafka-3/172.23.0.5:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:04,961] WARN [AdminClient clientId=adminclient-1] Connection to node -2 (kafka-2/172.23.0.3:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:04,962] WARN [AdminClient clientId=adminclient-1] Connection to node -1 (kafka-1/172.23.0.4:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:05,071] WARN [AdminClient clientId=adminclient-1] Connection to node -3 (kafka-3/172.23.0.5:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:05,073] WARN [AdminClient clientId=adminclient-1] Connection to node -2 (kafka-2/172.23.0.3:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:05,074] WARN [AdminClient clientId=adminclient-1] Connection to node -1 (kafka-1/172.23.0.4:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:05,372] WARN [AdminClient clientId=adminclient-1] Connection to node -3 (kafka-3/172.23.0.5:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:05,372] WARN [AdminClient clientId=adminclient-1] Connection to node -2 (kafka-2/172.23.0.3:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:05,373] WARN [AdminClient clientId=adminclient-1] Connection to node -1 (kafka-1/172.23.0.4:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:05,776] WARN [AdminClient clientId=adminclient-1] Connection to node -3 (kafka-3/172.23.0.5:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:05,777] WARN [AdminClient clientId=adminclient-1] Connection to node -1 (kafka-1/172.23.0.4:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:05,877] WARN [AdminClient clientId=adminclient-1] Connection to node -2 (kafka-2/172.23.0.3:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:06,494] WARN [AdminClient clientId=adminclient-1] Connection to node -3 (kafka-3/172.23.0.5:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:06,497] WARN [AdminClient clientId=adminclient-1] Connection to node -1 (kafka-1/172.23.0.4:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:06,592] WARN [AdminClient clientId=adminclient-1] Connection to node -2 (kafka-2/172.23.0.3:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+[2026-12-20 20:27:07,404] WARN [AdminClient clientId=adminclient-1] Connection to node -3 (kafka-3/172.23.0.5:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+Created topic transfers.
+Topic: transfers	TopicId: u5Fb-27XTHeqxF0rg8_KZA	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1
+	Topic: transfers	Partition: 0	Leader: 3	Replicas: 3,1,2	Isr: 3,1,2	Elr: 	LastKnownElr: 
+	Topic: transfers	Partition: 1	Leader: 1	Replicas: 1,2,3	Isr: 1,2,3	Elr: 	LastKnownElr: 
+	Topic: transfers	Partition: 2	Leader: 2	Replicas: 2,3,1	Isr: 2,3,1	Elr: 	LastKnownElr: 
+	Topic: transfers	Partition: 3	Leader: 3	Replicas: 3,1,2	Isr: 3,1,2	Elr: 	LastKnownElr: 
+	Topic: transfers	Partition: 4	Leader: 1	Replicas: 1,2,3	Isr: 1,2,3	Elr: 	LastKnownElr: 
+	Topic: transfers	Partition: 5	Leader: 2	Replicas: 2,3,1	Isr: 2,3,1	Elr: 	LastKnownElr: 
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic alos.ledger.
+Topic: alos.ledger	TopicId: uFEBbxKaT5C7Qs-rT6_UMw	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1
+	Topic: alos.ledger	Partition: 0	Leader: 3	Replicas: 3,1,2	Isr: 3,1,2	Elr: 	LastKnownElr: 
+	Topic: alos.ledger	Partition: 1	Leader: 1	Replicas: 1,2,3	Isr: 1,2,3	Elr: 	LastKnownElr: 
+	Topic: alos.ledger	Partition: 2	Leader: 2	Replicas: 2,3,1	Isr: 2,3,1	Elr: 	LastKnownElr: 
+	Topic: alos.ledger	Partition: 3	Leader: 3	Replicas: 3,1,2	Isr: 3,1,2	Elr: 	LastKnownElr: 
+	Topic: alos.ledger	Partition: 4	Leader: 1	Replicas: 1,2,3	Isr: 1,2,3	Elr: 	LastKnownElr: 
+	Topic: alos.ledger	Partition: 5	Leader: 2	Replicas: 2,3,1	Isr: 2,3,1	Elr: 	LastKnownElr: 
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic alos.balances.
+Topic: alos.balances	TopicId: z791mtpbRhuvEIj7id1LmQ	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=compact,retention.ms=-1,retention.bytes=-1
+	Topic: alos.balances	Partition: 0	Leader: 3	Replicas: 3,1,2	Isr: 3,1,2	Elr: 	LastKnownElr: 
+	Topic: alos.balances	Partition: 1	Leader: 1	Replicas: 1,2,3	Isr: 1,2,3	Elr: 	LastKnownElr: 
+	Topic: alos.balances	Partition: 2	Leader: 2	Replicas: 2,3,1	Isr: 2,3,1	Elr: 	LastKnownElr: 
+	Topic: alos.balances	Partition: 3	Leader: 3	Replicas: 3,1,2	Isr: 3,1,2	Elr: 	LastKnownElr: 
+	Topic: alos.balances	Partition: 4	Leader: 1	Replicas: 1,2,3	Isr: 1,2,3	Elr: 	LastKnownElr: 
+	Topic: alos.balances	Partition: 5	Leader: 2	Replicas: 2,3,1	Isr: 2,3,1	Elr: 	LastKnownElr: 
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic alos.duplicates.
+Topic: alos.duplicates	TopicId: XL78QBjpSjuRvLX2SFwNMQ	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1
+	Topic: alos.duplicates	Partition: 0	Leader: 2	Replicas: 2,3,1	Isr: 2,3,1	Elr: 	LastKnownElr: 
+	Topic: alos.duplicates	Partition: 1	Leader: 3	Replicas: 3,1,2	Isr: 3,1,2	Elr: 	LastKnownElr: 
+	Topic: alos.duplicates	Partition: 2	Leader: 1	Replicas: 1,2,3	Isr: 1,2,3	Elr: 	LastKnownElr: 
+	Topic: alos.duplicates	Partition: 3	Leader: 3	Replicas: 3,1,2	Isr: 3,1,2	Elr: 	LastKnownElr: 
+	Topic: alos.duplicates	Partition: 4	Leader: 1	Replicas: 1,2,3	Isr: 1,2,3	Elr: 	LastKnownElr: 
+	Topic: alos.duplicates	Partition: 5	Leader: 2	Replicas: 2,3,1	Isr: 2,3,1	Elr: 	LastKnownElr: 

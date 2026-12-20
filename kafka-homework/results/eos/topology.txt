@@ -1,0 +1,46 @@
+Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=eos, guarantee=exactly_once]
+Topologies:
+   Sub-topology: 0
+    Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+      --> deduplicate
+    Processor: deduplicate (stores: [seen-transfers])
+      --> duplicates-only, new-transfers
+      <-- KSTREAM-SOURCE-0000000000
+    Processor: new-transfers (stores: [])
+      --> create-postings
+      <-- deduplicate
+    Processor: create-postings (stores: [])
+      --> postings-by-account-repartition-filter
+      <-- new-transfers
+    Processor: duplicates-only (stores: [])
+      --> KSTREAM-MAPVALUES-0000000002
+      <-- deduplicate
+    Processor: KSTREAM-MAPVALUES-0000000002 (stores: [])
+      --> KSTREAM-SINK-0000000003
+      <-- duplicates-only
+    Processor: postings-by-account-repartition-filter (stores: [])
+      --> postings-by-account-repartition-sink
+      <-- create-postings
+    Sink: KSTREAM-SINK-0000000003 (topic: eos.duplicates)
+      <-- KSTREAM-MAPVALUES-0000000002
+    Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+      <-- postings-by-account-repartition-filter
+
+  Sub-topology: 1
+    Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+      --> KSTREAM-AGGREGATE-0000000010, KSTREAM-SINK-0000000009
+    Processor: KSTREAM-AGGREGATE-0000000010 (stores: [account-balances])
+      --> KTABLE-TOSTREAM-0000000011
+      <-- postings-by-account-repartition-source
+    Processor: KTABLE-TOSTREAM-0000000011 (stores: [])
+      --> KSTREAM-MAPVALUES-0000000012
+      <-- KSTREAM-AGGREGATE-0000000010
+    Processor: KSTREAM-MAPVALUES-0000000012 (stores: [])
+      --> KSTREAM-SINK-0000000013
+      <-- KTABLE-TOSTREAM-0000000011
+    Sink: KSTREAM-SINK-0000000009 (topic: eos.ledger)
+      <-- postings-by-account-repartition-source
+    Sink: KSTREAM-SINK-0000000013 (topic: eos.balances)
+      <-- KSTREAM-MAPVALUES-0000000012
+
+

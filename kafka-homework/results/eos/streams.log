@@ -1,0 +1,296 @@
+streams-1  | 2026-12-20T20:20:46.168864008Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=eos, guarantee=exactly_once]
+streams-1  | 2026-12-20T20:20:46.200266675Z SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-1  | 2026-12-20T20:20:46.200774508Z SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-1  | 2026-12-20T20:20:46.200784467Z SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-1  | 2026-12-20T20:20:46.292565258Z Topologies:
+streams-1  | 2026-12-20T20:20:46.292590800Z    Sub-topology: 0
+streams-1  | 2026-12-20T20:20:46.292592717Z     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-1  | 2026-12-20T20:20:46.292594092Z       --> deduplicate
+streams-1  | 2026-12-20T20:20:46.292595592Z     Processor: deduplicate (stores: [seen-transfers])
+streams-1  | 2026-12-20T20:20:46.292596883Z       --> duplicates-only, new-transfers
+streams-1  | 2026-12-20T20:20:46.292598050Z       <-- KSTREAM-SOURCE-0000000000
+streams-1  | 2026-12-20T20:20:46.292599342Z     Processor: new-transfers (stores: [])
+streams-1  | 2026-12-20T20:20:46.292600550Z       --> create-postings
+streams-1  | 2026-12-20T20:20:46.292601717Z       <-- deduplicate
+streams-1  | 2026-12-20T20:20:46.292602883Z     Processor: create-postings (stores: [])
+streams-1  | 2026-12-20T20:20:46.292604175Z       --> postings-by-account-repartition-filter
+streams-1  | 2026-12-20T20:20:46.292605383Z       <-- new-transfers
+streams-1  | 2026-12-20T20:20:46.292606508Z     Processor: duplicates-only (stores: [])
+streams-1  | 2026-12-20T20:20:46.292607717Z       --> KSTREAM-MAPVALUES-0000000002
+streams-1  | 2026-12-20T20:20:46.292608967Z       <-- deduplicate
+streams-1  | 2026-12-20T20:20:46.292610217Z     Processor: KSTREAM-MAPVALUES-0000000002 (stores: [])
+streams-1  | 2026-12-20T20:20:46.292611508Z       --> KSTREAM-SINK-0000000003
+streams-1  | 2026-12-20T20:20:46.292612675Z       <-- duplicates-only
+streams-1  | 2026-12-20T20:20:46.292613842Z     Processor: postings-by-account-repartition-filter (stores: [])
+streams-1  | 2026-12-20T20:20:46.292615092Z       --> postings-by-account-repartition-sink
+streams-1  | 2026-12-20T20:20:46.292616300Z       <-- create-postings
+streams-1  | 2026-12-20T20:20:46.292617425Z     Sink: KSTREAM-SINK-0000000003 (topic: eos.duplicates)
+streams-1  | 2026-12-20T20:20:46.292618633Z       <-- KSTREAM-MAPVALUES-0000000002
+streams-1  | 2026-12-20T20:20:46.292619883Z     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-1  | 2026-12-20T20:20:46.292621175Z       <-- postings-by-account-repartition-filter
+streams-1  | 2026-12-20T20:20:46.292622383Z 
+streams-1  | 2026-12-20T20:20:46.292623467Z   Sub-topology: 1
+streams-1  | 2026-12-20T20:20:46.292624633Z     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-1  | 2026-12-20T20:20:46.292625925Z       --> KSTREAM-AGGREGATE-0000000010, KSTREAM-SINK-0000000009
+streams-1  | 2026-12-20T20:20:46.292627217Z     Processor: KSTREAM-AGGREGATE-0000000010 (stores: [account-balances])
+streams-1  | 2026-12-20T20:20:46.292640800Z       --> KTABLE-TOSTREAM-0000000011
+streams-1  | 2026-12-20T20:20:46.292642133Z       <-- postings-by-account-repartition-source
+streams-1  | 2026-12-20T20:20:46.292643383Z     Processor: KTABLE-TOSTREAM-0000000011 (stores: [])
+streams-1  | 2026-12-20T20:20:46.292644592Z       --> KSTREAM-MAPVALUES-0000000012
+streams-1  | 2026-12-20T20:20:46.292645758Z       <-- KSTREAM-AGGREGATE-0000000010
+streams-1  | 2026-12-20T20:20:46.292646967Z     Processor: KSTREAM-MAPVALUES-0000000012 (stores: [])
+streams-1  | 2026-12-20T20:20:46.292648175Z       --> KSTREAM-SINK-0000000013
+streams-1  | 2026-12-20T20:20:46.292649425Z       <-- KTABLE-TOSTREAM-0000000011
+streams-1  | 2026-12-20T20:20:46.292650633Z     Sink: KSTREAM-SINK-0000000009 (topic: eos.ledger)
+streams-1  | 2026-12-20T20:20:46.292651800Z       <-- postings-by-account-repartition-source
+streams-1  | 2026-12-20T20:20:46.292653008Z     Sink: KSTREAM-SINK-0000000013 (topic: eos.balances)
+streams-1  | 2026-12-20T20:20:46.292654217Z       <-- KSTREAM-MAPVALUES-0000000012
+streams-1  | 2026-12-20T20:20:46.292655425Z 
+streams-1  | 2026-12-20T20:20:46.292656508Z 
+streams-1  | 2026-12-20T20:20:47.015007300Z Состояние приложения: CREATED -> REBALANCING
+streams-1  | 2026-12-20T20:20:49.793032135Z Восстановление account-balances из transfers-eos-account-balances-changelog-1: оффсеты 0..0
+streams-1  | 2026-12-20T20:20:49.894418927Z Восстановление account-balances из transfers-eos-account-balances-changelog-1 завершено: 0 записей
+streams-1  | 2026-12-20T20:20:50.310566010Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-1: оффсеты 0..0
+streams-1  | 2026-12-20T20:20:50.311163760Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-3: оффсеты 0..0
+streams-1  | 2026-12-20T20:20:50.311482302Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-5: оффсеты 0..0
+streams-1  | 2026-12-20T20:20:50.311631968Z Восстановление account-balances из transfers-eos-account-balances-changelog-3: оффсеты 0..0
+streams-1  | 2026-12-20T20:20:50.311875510Z Восстановление account-balances из transfers-eos-account-balances-changelog-5: оффсеты 0..0
+streams-1  | 2026-12-20T20:20:50.412406052Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-1 завершено: 0 записей
+streams-1  | 2026-12-20T20:20:50.412606427Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-3 завершено: 0 записей
+streams-1  | 2026-12-20T20:20:50.414773177Z Восстановление account-balances из transfers-eos-account-balances-changelog-3 завершено: 0 записей
+streams-1  | 2026-12-20T20:20:50.414795510Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-5 завершено: 0 записей
+streams-1  | 2026-12-20T20:20:50.414798135Z Восстановление account-balances из transfers-eos-account-balances-changelog-5 завершено: 0 записей
+streams-1  | 2026-12-20T20:20:50.472571052Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:21:37.972494754Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=eos, guarantee=exactly_once]
+streams-1  | 2026-12-20T20:21:37.987385671Z SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-1  | 2026-12-20T20:21:37.987454088Z SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-1  | 2026-12-20T20:21:37.987463629Z SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-1  | 2026-12-20T20:21:38.075581838Z Topologies:
+streams-1  | 2026-12-20T20:21:38.075605629Z    Sub-topology: 0
+streams-1  | 2026-12-20T20:21:38.075608046Z     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-1  | 2026-12-20T20:21:38.075609963Z       --> deduplicate
+streams-1  | 2026-12-20T20:21:38.075611921Z     Processor: deduplicate (stores: [seen-transfers])
+streams-1  | 2026-12-20T20:21:38.075613588Z       --> duplicates-only, new-transfers
+streams-1  | 2026-12-20T20:21:38.075615129Z       <-- KSTREAM-SOURCE-0000000000
+streams-1  | 2026-12-20T20:21:38.075616671Z     Processor: new-transfers (stores: [])
+streams-1  | 2026-12-20T20:21:38.075618213Z       --> create-postings
+streams-1  | 2026-12-20T20:21:38.075619713Z       <-- deduplicate
+streams-1  | 2026-12-20T20:21:38.075621213Z     Processor: create-postings (stores: [])
+streams-1  | 2026-12-20T20:21:38.075622713Z       --> postings-by-account-repartition-filter
+streams-1  | 2026-12-20T20:21:38.075624254Z       <-- new-transfers
+streams-1  | 2026-12-20T20:21:38.075625754Z     Processor: duplicates-only (stores: [])
+streams-1  | 2026-12-20T20:21:38.075627254Z       --> KSTREAM-MAPVALUES-0000000002
+streams-1  | 2026-12-20T20:21:38.075628754Z       <-- deduplicate
+streams-1  | 2026-12-20T20:21:38.075630213Z     Processor: KSTREAM-MAPVALUES-0000000002 (stores: [])
+streams-1  | 2026-12-20T20:21:38.075631754Z       --> KSTREAM-SINK-0000000003
+streams-1  | 2026-12-20T20:21:38.075633254Z       <-- duplicates-only
+streams-1  | 2026-12-20T20:21:38.075634754Z     Processor: postings-by-account-repartition-filter (stores: [])
+streams-1  | 2026-12-20T20:21:38.075636338Z       --> postings-by-account-repartition-sink
+streams-1  | 2026-12-20T20:21:38.075637921Z       <-- create-postings
+streams-1  | 2026-12-20T20:21:38.075639463Z     Sink: KSTREAM-SINK-0000000003 (topic: eos.duplicates)
+streams-1  | 2026-12-20T20:21:38.075641004Z       <-- KSTREAM-MAPVALUES-0000000002
+streams-1  | 2026-12-20T20:21:38.075642588Z     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-1  | 2026-12-20T20:21:38.075644213Z       <-- postings-by-account-repartition-filter
+streams-1  | 2026-12-20T20:21:38.075645838Z 
+streams-1  | 2026-12-20T20:21:38.075647296Z   Sub-topology: 1
+streams-1  | 2026-12-20T20:21:38.075648838Z     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-1  | 2026-12-20T20:21:38.075650504Z       --> KSTREAM-AGGREGATE-0000000010, KSTREAM-SINK-0000000009
+streams-1  | 2026-12-20T20:21:38.075668504Z     Processor: KSTREAM-AGGREGATE-0000000010 (stores: [account-balances])
+streams-1  | 2026-12-20T20:21:38.075670838Z       --> KTABLE-TOSTREAM-0000000011
+streams-1  | 2026-12-20T20:21:38.075672088Z       <-- postings-by-account-repartition-source
+streams-1  | 2026-12-20T20:21:38.075673338Z     Processor: KTABLE-TOSTREAM-0000000011 (stores: [])
+streams-1  | 2026-12-20T20:21:38.075674546Z       --> KSTREAM-MAPVALUES-0000000012
+streams-1  | 2026-12-20T20:21:38.075675713Z       <-- KSTREAM-AGGREGATE-0000000010
+streams-1  | 2026-12-20T20:21:38.075676963Z     Processor: KSTREAM-MAPVALUES-0000000012 (stores: [])
+streams-1  | 2026-12-20T20:21:38.075678213Z       --> KSTREAM-SINK-0000000013
+streams-1  | 2026-12-20T20:21:38.075679379Z       <-- KTABLE-TOSTREAM-0000000011
+streams-1  | 2026-12-20T20:21:38.075680629Z     Sink: KSTREAM-SINK-0000000009 (topic: eos.ledger)
+streams-1  | 2026-12-20T20:21:38.075681879Z       <-- postings-by-account-repartition-source
+streams-1  | 2026-12-20T20:21:38.075698671Z     Sink: KSTREAM-SINK-0000000013 (topic: eos.balances)
+streams-1  | 2026-12-20T20:21:38.075706963Z       <-- KSTREAM-MAPVALUES-0000000012
+streams-1  | 2026-12-20T20:21:38.075709004Z 
+streams-1  | 2026-12-20T20:21:38.075710254Z 
+streams-1  | 2026-12-20T20:21:38.698690380Z Состояние приложения: CREATED -> REBALANCING
+streams-1  | 2026-12-20T20:21:40.511346172Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:21:40.563149797Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T20:21:41.008392964Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-5: оффсеты 0..358
+streams-1  | 2026-12-20T20:21:41.061749172Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-5 завершено: 329 записей
+streams-1  | 2026-12-20T20:21:41.072304381Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-3: оффсеты 0..335
+streams-1  | 2026-12-20T20:21:41.538394839Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-1: оффсеты 0..384
+streams-1  | 2026-12-20T20:21:41.538755964Z Восстановление account-balances из transfers-eos-account-balances-changelog-5: оффсеты 0..579
+streams-1  | 2026-12-20T20:21:41.538965048Z Восстановление account-balances из transfers-eos-account-balances-changelog-1: оффсеты 0..820
+streams-1  | 2026-12-20T20:21:41.539400756Z Восстановление account-balances из transfers-eos-account-balances-changelog-3: оффсеты 0..710
+streams-1  | 2026-12-20T20:21:41.574212464Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-1 завершено: 356 записей
+streams-1  | 2026-12-20T20:21:41.582067964Z Восстановление account-balances из transfers-eos-account-balances-changelog-1 завершено: 780 записей
+streams-1  | 2026-12-20T20:21:41.582945339Z Восстановление account-balances из transfers-eos-account-balances-changelog-5 завершено: 540 записей
+streams-1  | 2026-12-20T20:21:41.612556756Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-3 завершено: 307 записей
+streams-1  | 2026-12-20T20:21:41.613328298Z Восстановление account-balances из transfers-eos-account-balances-changelog-3 завершено: 669 записей
+streams-1  | 2026-12-20T20:21:42.563060215Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:22:32.754208835Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T20:22:32.811782960Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-0: оффсеты 0..697
+streams-1  | 2026-12-20T20:22:32.887169752Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-2: оффсеты 0..664
+streams-1  | 2026-12-20T20:22:33.316810002Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-4: оффсеты 0..673
+streams-1  | 2026-12-20T20:22:33.316835085Z Восстановление account-balances из transfers-eos-account-balances-changelog-2: оффсеты 0..1135
+streams-1  | 2026-12-20T20:22:33.321443502Z Восстановление account-balances из transfers-eos-account-balances-changelog-4: оффсеты 0..1254
+streams-1  | 2026-12-20T20:22:33.321473460Z Восстановление account-balances из transfers-eos-account-balances-changelog-0: оффсеты 0..1397
+streams-1  | 2026-12-20T20:22:33.962169044Z Восстановление account-balances из transfers-eos-account-balances-changelog-2 завершено: 1049 записей
+streams-1  | 2026-12-20T20:22:33.963750086Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-2 завершено: 580 записей
+streams-1  | 2026-12-20T20:22:33.966659044Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-0 завершено: 612 записей
+streams-1  | 2026-12-20T20:22:33.966746127Z Восстановление account-balances из transfers-eos-account-balances-changelog-4 завершено: 1172 записей
+streams-1  | 2026-12-20T20:22:33.968606086Z Восстановление account-balances из transfers-eos-account-balances-changelog-0 завершено: 1300 записей
+streams-1  | 2026-12-20T20:22:33.968851461Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-4 завершено: 587 записей
+streams-1  | 2026-12-20T20:22:33.973774877Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:22:42.605378298Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T20:22:42.697942965Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:22:42.708960798Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T20:22:42.731647006Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:22:44.720078966Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T20:22:44.804400299Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:20:45.963139258Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=eos, guarantee=exactly_once]
+streams-2  | 2026-12-20T20:20:45.992968466Z SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-2  | 2026-12-20T20:20:45.992995341Z SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-2  | 2026-12-20T20:20:45.992997675Z SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-2  | 2026-12-20T20:20:46.181714717Z Topologies:
+streams-2  | 2026-12-20T20:20:46.181739467Z    Sub-topology: 0
+streams-2  | 2026-12-20T20:20:46.181741550Z     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-2  | 2026-12-20T20:20:46.181743175Z       --> deduplicate
+streams-2  | 2026-12-20T20:20:46.181744633Z     Processor: deduplicate (stores: [seen-transfers])
+streams-2  | 2026-12-20T20:20:46.181747383Z       --> duplicates-only, new-transfers
+streams-2  | 2026-12-20T20:20:46.181748925Z       <-- KSTREAM-SOURCE-0000000000
+streams-2  | 2026-12-20T20:20:46.181750300Z     Processor: new-transfers (stores: [])
+streams-2  | 2026-12-20T20:20:46.181751675Z       --> create-postings
+streams-2  | 2026-12-20T20:20:46.181752967Z       <-- deduplicate
+streams-2  | 2026-12-20T20:20:46.181754133Z     Processor: create-postings (stores: [])
+streams-2  | 2026-12-20T20:20:46.181755300Z       --> postings-by-account-repartition-filter
+streams-2  | 2026-12-20T20:20:46.181756633Z       <-- new-transfers
+streams-2  | 2026-12-20T20:20:46.181757758Z     Processor: duplicates-only (stores: [])
+streams-2  | 2026-12-20T20:20:46.181758883Z       --> KSTREAM-MAPVALUES-0000000002
+streams-2  | 2026-12-20T20:20:46.181760092Z       <-- deduplicate
+streams-2  | 2026-12-20T20:20:46.181761217Z     Processor: KSTREAM-MAPVALUES-0000000002 (stores: [])
+streams-2  | 2026-12-20T20:20:46.181762383Z       --> KSTREAM-SINK-0000000003
+streams-2  | 2026-12-20T20:20:46.181763550Z       <-- duplicates-only
+streams-2  | 2026-12-20T20:20:46.181764758Z     Processor: postings-by-account-repartition-filter (stores: [])
+streams-2  | 2026-12-20T20:20:46.181766050Z       --> postings-by-account-repartition-sink
+streams-2  | 2026-12-20T20:20:46.181767300Z       <-- create-postings
+streams-2  | 2026-12-20T20:20:46.181768425Z     Sink: KSTREAM-SINK-0000000003 (topic: eos.duplicates)
+streams-2  | 2026-12-20T20:20:46.181769633Z       <-- KSTREAM-MAPVALUES-0000000002
+streams-2  | 2026-12-20T20:20:46.181770842Z     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-2  | 2026-12-20T20:20:46.181772092Z       <-- postings-by-account-repartition-filter
+streams-2  | 2026-12-20T20:20:46.181773342Z 
+streams-2  | 2026-12-20T20:20:46.181774467Z   Sub-topology: 1
+streams-2  | 2026-12-20T20:20:46.181775633Z     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-2  | 2026-12-20T20:20:46.181776925Z       --> KSTREAM-AGGREGATE-0000000010, KSTREAM-SINK-0000000009
+streams-2  | 2026-12-20T20:20:46.181778217Z     Processor: KSTREAM-AGGREGATE-0000000010 (stores: [account-balances])
+streams-2  | 2026-12-20T20:20:46.181796592Z       --> KTABLE-TOSTREAM-0000000011
+streams-2  | 2026-12-20T20:20:46.181799550Z       <-- postings-by-account-repartition-source
+streams-2  | 2026-12-20T20:20:46.181800758Z     Processor: KTABLE-TOSTREAM-0000000011 (stores: [])
+streams-2  | 2026-12-20T20:20:46.181801925Z       --> KSTREAM-MAPVALUES-0000000012
+streams-2  | 2026-12-20T20:20:46.181803133Z       <-- KSTREAM-AGGREGATE-0000000010
+streams-2  | 2026-12-20T20:20:46.181804300Z     Processor: KSTREAM-MAPVALUES-0000000012 (stores: [])
+streams-2  | 2026-12-20T20:20:46.181805508Z       --> KSTREAM-SINK-0000000013
+streams-2  | 2026-12-20T20:20:46.181806675Z       <-- KTABLE-TOSTREAM-0000000011
+streams-2  | 2026-12-20T20:20:46.181807842Z     Sink: KSTREAM-SINK-0000000009 (topic: eos.ledger)
+streams-2  | 2026-12-20T20:20:46.181809050Z       <-- postings-by-account-repartition-source
+streams-2  | 2026-12-20T20:20:46.181810300Z     Sink: KSTREAM-SINK-0000000013 (topic: eos.balances)
+streams-2  | 2026-12-20T20:20:46.181811467Z       <-- KSTREAM-MAPVALUES-0000000012
+streams-2  | 2026-12-20T20:20:46.181812675Z 
+streams-2  | 2026-12-20T20:20:46.181813717Z 
+streams-2  | 2026-12-20T20:20:47.027197467Z Состояние приложения: CREATED -> REBALANCING
+streams-2  | 2026-12-20T20:20:49.543725968Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-0: оффсеты 0..0
+streams-2  | 2026-12-20T20:20:49.645264218Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-0 завершено: 0 записей
+streams-2  | 2026-12-20T20:20:50.064947927Z Восстановление account-balances из transfers-eos-account-balances-changelog-4: оффсеты 0..0
+streams-2  | 2026-12-20T20:20:50.166816843Z Восстановление account-balances из transfers-eos-account-balances-changelog-4 завершено: 0 записей
+streams-2  | 2026-12-20T20:20:50.574246719Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-4: оффсеты 0..0
+streams-2  | 2026-12-20T20:20:50.577509344Z Восстановление account-balances из transfers-eos-account-balances-changelog-0: оффсеты 0..0
+streams-2  | 2026-12-20T20:20:50.577533885Z Восстановление account-balances из transfers-eos-account-balances-changelog-2: оффсеты 0..0
+streams-2  | 2026-12-20T20:20:50.577537260Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-2: оффсеты 0..0
+streams-2  | 2026-12-20T20:20:50.677771427Z Восстановление account-balances из transfers-eos-account-balances-changelog-0 завершено: 0 записей
+streams-2  | 2026-12-20T20:20:50.677846802Z Восстановление account-balances из transfers-eos-account-balances-changelog-2 завершено: 0 записей
+streams-2  | 2026-12-20T20:20:50.678143969Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-2 завершено: 0 записей
+streams-2  | 2026-12-20T20:20:50.678156427Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-4 завершено: 0 записей
+streams-2  | 2026-12-20T20:20:50.777219594Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:21:28.450852083Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T20:21:28.485550625Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-5: оффсеты 0..167
+streams-2  | 2026-12-20T20:21:28.991369292Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-1: оффсеты 0..186
+streams-2  | 2026-12-20T20:21:28.991661458Z Восстановление account-balances из transfers-eos-account-balances-changelog-5: оффсеты 0..250
+streams-2  | 2026-12-20T20:21:28.991840167Z Восстановление account-balances из transfers-eos-account-balances-changelog-1: оффсеты 0..368
+streams-2  | 2026-12-20T20:21:28.991951667Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-3: оффсеты 0..163
+streams-2  | 2026-12-20T20:21:29.024223958Z Восстановление account-balances из transfers-eos-account-balances-changelog-3: оффсеты 0..429
+streams-2  | 2026-12-20T20:21:34.069801586Z Восстановление account-balances из transfers-eos-account-balances-changelog-3 завершено: 396 записей
+streams-2  | 2026-12-20T20:21:34.069821086Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-3 завершено: 143 записей
+streams-2  | 2026-12-20T20:21:34.072362919Z Восстановление account-balances из transfers-eos-account-balances-changelog-5 завершено: 219 записей
+streams-2  | 2026-12-20T20:21:34.076856377Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-1 завершено: 166 записей
+streams-2  | 2026-12-20T20:21:34.077010502Z Восстановление account-balances из transfers-eos-account-balances-changelog-1 завершено: 336 записей
+streams-2  | 2026-12-20T20:21:34.077130669Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-5 завершено: 146 записей
+streams-2  | 2026-12-20T20:21:34.083099794Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:21:40.447607255Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T20:21:40.536884172Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:21:40.545133214Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T20:21:40.573760964Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:21:42.550295798Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T20:21:42.645302840Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:22:41.204685922Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=eos, guarantee=exactly_once]
+streams-2  | 2026-12-20T20:22:41.230474131Z SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-2  | 2026-12-20T20:22:41.230508339Z SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-2  | 2026-12-20T20:22:41.230511297Z SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-2  | 2026-12-20T20:22:41.295953047Z Topologies:
+streams-2  | 2026-12-20T20:22:41.295981131Z    Sub-topology: 0
+streams-2  | 2026-12-20T20:22:41.295983047Z     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-2  | 2026-12-20T20:22:41.295986089Z       --> deduplicate
+streams-2  | 2026-12-20T20:22:41.295988339Z     Processor: deduplicate (stores: [seen-transfers])
+streams-2  | 2026-12-20T20:22:41.295989672Z       --> duplicates-only, new-transfers
+streams-2  | 2026-12-20T20:22:41.295990922Z       <-- KSTREAM-SOURCE-0000000000
+streams-2  | 2026-12-20T20:22:41.295992464Z     Processor: new-transfers (stores: [])
+streams-2  | 2026-12-20T20:22:41.295993714Z       --> create-postings
+streams-2  | 2026-12-20T20:22:41.295994922Z       <-- deduplicate
+streams-2  | 2026-12-20T20:22:41.295996172Z     Processor: create-postings (stores: [])
+streams-2  | 2026-12-20T20:22:41.295997381Z       --> postings-by-account-repartition-filter
+streams-2  | 2026-12-20T20:22:41.295998631Z       <-- new-transfers
+streams-2  | 2026-12-20T20:22:41.295999839Z     Processor: duplicates-only (stores: [])
+streams-2  | 2026-12-20T20:22:41.296001089Z       --> KSTREAM-MAPVALUES-0000000002
+streams-2  | 2026-12-20T20:22:41.296002297Z       <-- deduplicate
+streams-2  | 2026-12-20T20:22:41.296003506Z     Processor: KSTREAM-MAPVALUES-0000000002 (stores: [])
+streams-2  | 2026-12-20T20:22:41.296004714Z       --> KSTREAM-SINK-0000000003
+streams-2  | 2026-12-20T20:22:41.296005964Z       <-- duplicates-only
+streams-2  | 2026-12-20T20:22:41.296007172Z     Processor: postings-by-account-repartition-filter (stores: [])
+streams-2  | 2026-12-20T20:22:41.296008464Z       --> postings-by-account-repartition-sink
+streams-2  | 2026-12-20T20:22:41.296009756Z       <-- create-postings
+streams-2  | 2026-12-20T20:22:41.296010964Z     Sink: KSTREAM-SINK-0000000003 (topic: eos.duplicates)
+streams-2  | 2026-12-20T20:22:41.296012172Z       <-- KSTREAM-MAPVALUES-0000000002
+streams-2  | 2026-12-20T20:22:41.296013422Z     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-2  | 2026-12-20T20:22:41.296014714Z       <-- postings-by-account-repartition-filter
+streams-2  | 2026-12-20T20:22:41.296016006Z 
+streams-2  | 2026-12-20T20:22:41.296017131Z   Sub-topology: 1
+streams-2  | 2026-12-20T20:22:41.296018339Z     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-2  | 2026-12-20T20:22:41.296019672Z       --> KSTREAM-AGGREGATE-0000000010, KSTREAM-SINK-0000000009
+streams-2  | 2026-12-20T20:22:41.296023089Z     Processor: KSTREAM-AGGREGATE-0000000010 (stores: [account-balances])
+streams-2  | 2026-12-20T20:22:41.296024547Z       --> KTABLE-TOSTREAM-0000000011
+streams-2  | 2026-12-20T20:22:41.296025756Z       <-- postings-by-account-repartition-source
+streams-2  | 2026-12-20T20:22:41.296027006Z     Processor: KTABLE-TOSTREAM-0000000011 (stores: [])
+streams-2  | 2026-12-20T20:22:41.296028214Z       --> KSTREAM-MAPVALUES-0000000012
+streams-2  | 2026-12-20T20:22:41.296029464Z       <-- KSTREAM-AGGREGATE-0000000010
+streams-2  | 2026-12-20T20:22:41.296048422Z     Processor: KSTREAM-MAPVALUES-0000000012 (stores: [])
+streams-2  | 2026-12-20T20:22:41.296418381Z       --> KSTREAM-SINK-0000000013
+streams-2  | 2026-12-20T20:22:41.296427756Z       <-- KTABLE-TOSTREAM-0000000011
+streams-2  | 2026-12-20T20:22:41.296429756Z     Sink: KSTREAM-SINK-0000000009 (topic: eos.ledger)
+streams-2  | 2026-12-20T20:22:41.296431131Z       <-- postings-by-account-repartition-source
+streams-2  | 2026-12-20T20:22:41.296432422Z     Sink: KSTREAM-SINK-0000000013 (topic: eos.balances)
+streams-2  | 2026-12-20T20:22:41.296433672Z       <-- KSTREAM-MAPVALUES-0000000012
+streams-2  | 2026-12-20T20:22:41.296434922Z 
+streams-2  | 2026-12-20T20:22:41.296436047Z 
+streams-2  | 2026-12-20T20:22:41.850984506Z Состояние приложения: CREATED -> REBALANCING
+streams-2  | 2026-12-20T20:22:42.642079881Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:22:42.727587256Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T20:22:43.212101507Z Восстановление account-balances из transfers-eos-account-balances-changelog-4: оффсеты 0..1616
+streams-2  | 2026-12-20T20:22:43.248612673Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-0: оффсеты 0..851
+streams-2  | 2026-12-20T20:22:43.249396673Z Восстановление account-balances из transfers-eos-account-balances-changelog-2: оффсеты 0..1455
+streams-2  | 2026-12-20T20:22:43.249647257Z Восстановление account-balances из transfers-eos-account-balances-changelog-0: оффсеты 0..1762
+streams-2  | 2026-12-20T20:22:43.250176215Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-2: оффсеты 0..831
+streams-2  | 2026-12-20T20:22:43.252464257Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-4: оффсеты 0..852
+streams-2  | 2026-12-20T20:22:43.256220715Z Восстановление account-balances из transfers-eos-account-balances-changelog-4 завершено: 1524 записей
+streams-2  | 2026-12-20T20:22:43.267919382Z Восстановление account-balances из transfers-eos-account-balances-changelog-2 завершено: 1359 записей
+streams-2  | 2026-12-20T20:22:43.310423132Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-2 завершено: 737 записей
+streams-2  | 2026-12-20T20:22:43.313611007Z Восстановление account-balances из transfers-eos-account-balances-changelog-0 завершено: 1655 записей
+streams-2  | 2026-12-20T20:22:43.358268757Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-0 завершено: 756 записей
+streams-2  | 2026-12-20T20:22:43.400304340Z Восстановление seen-transfers из transfers-eos-seen-transfers-changelog-4 завершено: 756 записей
+streams-2  | 2026-12-20T20:22:44.745134132Z Состояние приложения: REBALANCING -> RUNNING

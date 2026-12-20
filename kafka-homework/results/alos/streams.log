@@ -1,0 +1,292 @@
+streams-1  | 2026-12-20T20:27:30.167374542Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-1  | 2026-12-20T20:27:30.208829167Z SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-1  | 2026-12-20T20:27:30.208861250Z SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-1  | 2026-12-20T20:27:30.208865042Z SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-1  | 2026-12-20T20:27:30.315990709Z Topologies:
+streams-2  | 2026-12-20T20:27:29.882164667Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-2  | 2026-12-20T20:27:29.970411167Z SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-2  | 2026-12-20T20:27:29.970445959Z SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-2  | 2026-12-20T20:27:29.970448584Z SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-2  | 2026-12-20T20:27:30.199518084Z Topologies:
+streams-2  | 2026-12-20T20:27:30.199550042Z    Sub-topology: 0
+streams-2  | 2026-12-20T20:27:30.199553500Z     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-2  | 2026-12-20T20:27:30.199556125Z       --> deduplicate
+streams-2  | 2026-12-20T20:27:30.199558542Z     Processor: deduplicate (stores: [seen-transfers])
+streams-1  | 2026-12-20T20:27:30.316050417Z    Sub-topology: 0
+streams-1  | 2026-12-20T20:27:30.316056042Z     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-1  | 2026-12-20T20:27:30.316058167Z       --> deduplicate
+streams-2  | 2026-12-20T20:27:30.199560584Z       --> duplicates-only, new-transfers
+streams-2  | 2026-12-20T20:27:30.199562709Z       <-- KSTREAM-SOURCE-0000000000
+streams-2  | 2026-12-20T20:27:30.199564667Z     Processor: new-transfers (stores: [])
+streams-2  | 2026-12-20T20:27:30.199566542Z       --> create-postings
+streams-2  | 2026-12-20T20:27:30.199568375Z       <-- deduplicate
+streams-2  | 2026-12-20T20:27:30.199570209Z     Processor: create-postings (stores: [])
+streams-2  | 2026-12-20T20:27:30.199572084Z       --> postings-by-account-repartition-filter
+streams-2  | 2026-12-20T20:27:30.199574000Z       <-- new-transfers
+streams-2  | 2026-12-20T20:27:30.199575834Z     Processor: duplicates-only (stores: [])
+streams-2  | 2026-12-20T20:27:30.199577667Z       --> KSTREAM-MAPVALUES-0000000002
+streams-2  | 2026-12-20T20:27:30.199579542Z       <-- deduplicate
+streams-2  | 2026-12-20T20:27:30.199581334Z     Processor: KSTREAM-MAPVALUES-0000000002 (stores: [])
+streams-2  | 2026-12-20T20:27:30.199583209Z       --> KSTREAM-SINK-0000000003
+streams-2  | 2026-12-20T20:27:30.199585042Z       <-- duplicates-only
+streams-2  | 2026-12-20T20:27:30.199586917Z     Processor: postings-by-account-repartition-filter (stores: [])
+streams-2  | 2026-12-20T20:27:30.199588917Z       --> postings-by-account-repartition-sink
+streams-2  | 2026-12-20T20:27:30.199590959Z       <-- create-postings
+streams-2  | 2026-12-20T20:27:30.199592792Z     Sink: KSTREAM-SINK-0000000003 (topic: alos.duplicates)
+streams-2  | 2026-12-20T20:27:30.199594667Z       <-- KSTREAM-MAPVALUES-0000000002
+streams-2  | 2026-12-20T20:27:30.199596625Z     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-1  | 2026-12-20T20:27:30.316060459Z     Processor: deduplicate (stores: [seen-transfers])
+streams-1  | 2026-12-20T20:27:30.316061959Z       --> duplicates-only, new-transfers
+streams-1  | 2026-12-20T20:27:30.316063459Z       <-- KSTREAM-SOURCE-0000000000
+streams-1  | 2026-12-20T20:27:30.316064917Z     Processor: new-transfers (stores: [])
+streams-1  | 2026-12-20T20:27:30.316066334Z       --> create-postings
+streams-1  | 2026-12-20T20:27:30.316067751Z       <-- deduplicate
+streams-1  | 2026-12-20T20:27:30.316069126Z     Processor: create-postings (stores: [])
+streams-1  | 2026-12-20T20:27:30.316070542Z       --> postings-by-account-repartition-filter
+streams-1  | 2026-12-20T20:27:30.316072001Z       <-- new-transfers
+streams-1  | 2026-12-20T20:27:30.316073376Z     Processor: duplicates-only (stores: [])
+streams-1  | 2026-12-20T20:27:30.316074709Z       --> KSTREAM-MAPVALUES-0000000002
+streams-1  | 2026-12-20T20:27:30.316076167Z       <-- deduplicate
+streams-1  | 2026-12-20T20:27:30.316077501Z     Processor: KSTREAM-MAPVALUES-0000000002 (stores: [])
+streams-1  | 2026-12-20T20:27:30.316079126Z       --> KSTREAM-SINK-0000000003
+streams-2  | 2026-12-20T20:27:30.199598625Z       <-- postings-by-account-repartition-filter
+streams-2  | 2026-12-20T20:27:30.199600500Z 
+streams-2  | 2026-12-20T20:27:30.199602292Z   Sub-topology: 1
+streams-2  | 2026-12-20T20:27:30.199604209Z     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-2  | 2026-12-20T20:27:30.199606334Z       --> KSTREAM-AGGREGATE-0000000010, KSTREAM-SINK-0000000009
+streams-2  | 2026-12-20T20:27:30.199608375Z     Processor: KSTREAM-AGGREGATE-0000000010 (stores: [account-balances])
+streams-2  | 2026-12-20T20:27:30.199622625Z       --> KTABLE-TOSTREAM-0000000011
+streams-1  | 2026-12-20T20:27:30.316080542Z       <-- duplicates-only
+streams-1  | 2026-12-20T20:27:30.316081917Z     Processor: postings-by-account-repartition-filter (stores: [])
+streams-1  | 2026-12-20T20:27:30.316083417Z       --> postings-by-account-repartition-sink
+streams-1  | 2026-12-20T20:27:30.316084876Z       <-- create-postings
+streams-1  | 2026-12-20T20:27:30.316086251Z     Sink: KSTREAM-SINK-0000000003 (topic: alos.duplicates)
+streams-2  | 2026-12-20T20:27:30.199625000Z       <-- postings-by-account-repartition-source
+streams-2  | 2026-12-20T20:27:30.199626959Z     Processor: KTABLE-TOSTREAM-0000000011 (stores: [])
+streams-2  | 2026-12-20T20:27:30.199628875Z       --> KSTREAM-MAPVALUES-0000000012
+streams-2  | 2026-12-20T20:27:30.199630750Z       <-- KSTREAM-AGGREGATE-0000000010
+streams-2  | 2026-12-20T20:27:30.199632667Z     Processor: KSTREAM-MAPVALUES-0000000012 (stores: [])
+streams-2  | 2026-12-20T20:27:30.199634584Z       --> KSTREAM-SINK-0000000013
+streams-2  | 2026-12-20T20:27:30.199636417Z       <-- KTABLE-TOSTREAM-0000000011
+streams-2  | 2026-12-20T20:27:30.199638292Z     Sink: KSTREAM-SINK-0000000009 (topic: alos.ledger)
+streams-2  | 2026-12-20T20:27:30.199640167Z       <-- postings-by-account-repartition-source
+streams-1  | 2026-12-20T20:27:30.316087626Z       <-- KSTREAM-MAPVALUES-0000000002
+streams-1  | 2026-12-20T20:27:30.316089126Z     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-1  | 2026-12-20T20:27:30.316090667Z       <-- postings-by-account-repartition-filter
+streams-1  | 2026-12-20T20:27:30.316092167Z 
+streams-1  | 2026-12-20T20:27:30.316093459Z   Sub-topology: 1
+streams-1  | 2026-12-20T20:27:30.316094876Z     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-1  | 2026-12-20T20:27:30.316096417Z       --> KSTREAM-AGGREGATE-0000000010, KSTREAM-SINK-0000000009
+streams-1  | 2026-12-20T20:27:30.316097917Z     Processor: KSTREAM-AGGREGATE-0000000010 (stores: [account-balances])
+streams-1  | 2026-12-20T20:27:30.316111542Z       --> KTABLE-TOSTREAM-0000000011
+streams-1  | 2026-12-20T20:27:30.316113042Z       <-- postings-by-account-repartition-source
+streams-1  | 2026-12-20T20:27:30.316114459Z     Processor: KTABLE-TOSTREAM-0000000011 (stores: [])
+streams-2  | 2026-12-20T20:27:30.199642042Z     Sink: KSTREAM-SINK-0000000013 (topic: alos.balances)
+streams-2  | 2026-12-20T20:27:30.199680542Z       <-- KSTREAM-MAPVALUES-0000000012
+streams-1  | 2026-12-20T20:27:30.316115876Z       --> KSTREAM-MAPVALUES-0000000012
+streams-1  | 2026-12-20T20:27:30.316117334Z       <-- KSTREAM-AGGREGATE-0000000010
+streams-1  | 2026-12-20T20:27:30.316118876Z     Processor: KSTREAM-MAPVALUES-0000000012 (stores: [])
+streams-1  | 2026-12-20T20:27:30.316120292Z       --> KSTREAM-SINK-0000000013
+streams-1  | 2026-12-20T20:27:30.316121667Z       <-- KTABLE-TOSTREAM-0000000011
+streams-1  | 2026-12-20T20:27:30.316123042Z     Sink: KSTREAM-SINK-0000000009 (topic: alos.ledger)
+streams-1  | 2026-12-20T20:27:30.316124459Z       <-- postings-by-account-repartition-source
+streams-1  | 2026-12-20T20:27:30.316125917Z     Sink: KSTREAM-SINK-0000000013 (topic: alos.balances)
+streams-1  | 2026-12-20T20:27:30.316127334Z       <-- KSTREAM-MAPVALUES-0000000012
+streams-1  | 2026-12-20T20:27:30.316128751Z 
+streams-1  | 2026-12-20T20:27:30.316130042Z 
+streams-1  | 2026-12-20T20:27:30.994945709Z Состояние приложения: CREATED -> REBALANCING
+streams-1  | 2026-12-20T20:27:33.268626252Z Восстановление account-balances из transfers-alos-account-balances-changelog-3: оффсеты 0..0
+streams-1  | 2026-12-20T20:27:33.373912544Z Восстановление account-balances из transfers-alos-account-balances-changelog-3 завершено: 0 записей
+streams-1  | 2026-12-20T20:27:33.791514961Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-1: оффсеты 0..0
+streams-1  | 2026-12-20T20:27:33.791829752Z Восстановление account-balances из transfers-alos-account-balances-changelog-1: оффсеты 0..0
+streams-1  | 2026-12-20T20:27:33.791927377Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-3: оффсеты 0..0
+streams-1  | 2026-12-20T20:27:33.792139169Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-5: оффсеты 0..0
+streams-1  | 2026-12-20T20:27:33.792292544Z Восстановление account-balances из transfers-alos-account-balances-changelog-5: оффсеты 0..0
+streams-2  | 2026-12-20T20:27:30.199684750Z 
+streams-2  | 2026-12-20T20:27:30.199686500Z 
+streams-2  | 2026-12-20T20:27:30.971389418Z Состояние приложения: CREATED -> REBALANCING
+streams-2  | 2026-12-20T20:27:33.088264502Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-2: оффсеты 0..0
+streams-1  | 2026-12-20T20:27:33.893371919Z Восстановление account-balances из transfers-alos-account-balances-changelog-1 завершено: 0 записей
+streams-1  | 2026-12-20T20:27:33.893525586Z Восстановление account-balances из transfers-alos-account-balances-changelog-5 завершено: 0 записей
+streams-2  | 2026-12-20T20:27:33.192032835Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-2 завершено: 0 записей
+streams-2  | 2026-12-20T20:27:33.648652752Z Восстановление account-balances из transfers-alos-account-balances-changelog-0: оффсеты 0..0
+streams-1  | 2026-12-20T20:27:33.895625211Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-5 завершено: 0 записей
+streams-1  | 2026-12-20T20:27:33.895651377Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-3 завершено: 0 записей
+streams-1  | 2026-12-20T20:27:33.895653461Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-1 завершено: 0 записей
+streams-1  | 2026-12-20T20:27:33.928779961Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:28:20.198746885Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-1  | 2026-12-20T20:28:20.213533135Z SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-1  | 2026-12-20T20:28:20.213553552Z SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-1  | 2026-12-20T20:28:20.213556218Z SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-2  | 2026-12-20T20:27:33.750361669Z Восстановление account-balances из transfers-alos-account-balances-changelog-0 завершено: 0 записей
+streams-2  | 2026-12-20T20:27:33.765687586Z Восстановление account-balances из transfers-alos-account-balances-changelog-4: оффсеты 0..0
+streams-2  | 2026-12-20T20:27:33.771167461Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-4: оффсеты 0..0
+streams-2  | 2026-12-20T20:27:33.771381877Z Восстановление account-balances из transfers-alos-account-balances-changelog-2: оффсеты 0..0
+streams-2  | 2026-12-20T20:27:34.156815877Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-0: оффсеты 0..0
+streams-2  | 2026-12-20T20:27:34.260567544Z Восстановление account-balances из transfers-alos-account-balances-changelog-4 завершено: 0 записей
+streams-2  | 2026-12-20T20:27:34.260604836Z Восстановление account-balances из transfers-alos-account-balances-changelog-2 завершено: 0 записей
+streams-2  | 2026-12-20T20:27:34.260607127Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-4 завершено: 0 записей
+streams-2  | 2026-12-20T20:27:34.260608794Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-0 завершено: 0 записей
+streams-2  | 2026-12-20T20:27:34.348250461Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:28:08.596204171Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T20:28:08.621518005Z Восстановление account-balances из transfers-alos-account-balances-changelog-3: оффсеты 0..414
+streams-1  | 2026-12-20T20:28:20.282329552Z Topologies:
+streams-1  | 2026-12-20T20:28:20.282352760Z    Sub-topology: 0
+streams-1  | 2026-12-20T20:28:20.282355135Z     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-2  | 2026-12-20T20:28:08.630176713Z Восстановление account-balances из transfers-alos-account-balances-changelog-3 завершено: 414 записей
+streams-2  | 2026-12-20T20:28:08.640561505Z Восстановление account-balances из transfers-alos-account-balances-changelog-5: оффсеты 0..234
+streams-2  | 2026-12-20T20:28:08.643765380Z Восстановление account-balances из transfers-alos-account-balances-changelog-5 завершено: 234 записей
+streams-2  | 2026-12-20T20:28:08.900773213Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-5: оффсеты 0..148
+streams-2  | 2026-12-20T20:28:08.908624213Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-3: оффсеты 0..145
+streams-2  | 2026-12-20T20:28:08.908650838Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-1: оффсеты 0..167
+streams-2  | 2026-12-20T20:28:08.934536671Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-5 завершено: 148 записей
+streams-2  | 2026-12-20T20:28:08.948036546Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-3 завершено: 145 записей
+streams-2  | 2026-12-20T20:28:08.951480005Z Восстановление account-balances из transfers-alos-account-balances-changelog-1: оффсеты 0..356
+streams-2  | 2026-12-20T20:28:08.969204380Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-1 завершено: 167 записей
+streams-2  | 2026-12-20T20:28:08.972089880Z Восстановление account-balances из transfers-alos-account-balances-changelog-1 завершено: 356 записей
+streams-2  | 2026-12-20T20:28:09.015550213Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:28:22.456602803Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T20:28:22.518826969Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:28:22.631831720Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T20:28:22.641905345Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:29:22.493540761Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-2  | 2026-12-20T20:29:22.507459636Z SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-2  | 2026-12-20T20:29:22.507481219Z SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-2  | 2026-12-20T20:29:22.507483969Z SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-2  | 2026-12-20T20:29:22.572815886Z Topologies:
+streams-1  | 2026-12-20T20:28:20.282356843Z       --> deduplicate
+streams-1  | 2026-12-20T20:28:20.282358760Z     Processor: deduplicate (stores: [seen-transfers])
+streams-1  | 2026-12-20T20:28:20.282360302Z       --> duplicates-only, new-transfers
+streams-2  | 2026-12-20T20:29:22.572850511Z    Sub-topology: 0
+streams-2  | 2026-12-20T20:29:22.572854386Z     Source: KSTREAM-SOURCE-0000000000 (topics: [transfers])
+streams-2  | 2026-12-20T20:29:22.572879761Z       --> deduplicate
+streams-2  | 2026-12-20T20:29:22.572882928Z     Processor: deduplicate (stores: [seen-transfers])
+streams-1  | 2026-12-20T20:28:20.282361885Z       <-- KSTREAM-SOURCE-0000000000
+streams-1  | 2026-12-20T20:28:20.282363468Z     Processor: new-transfers (stores: [])
+streams-2  | 2026-12-20T20:29:22.572887344Z       --> duplicates-only, new-transfers
+streams-2  | 2026-12-20T20:29:22.572892844Z       <-- KSTREAM-SOURCE-0000000000
+streams-2  | 2026-12-20T20:29:22.572896178Z     Processor: new-transfers (stores: [])
+streams-2  | 2026-12-20T20:29:22.572897386Z       --> create-postings
+streams-2  | 2026-12-20T20:29:22.572898469Z       <-- deduplicate
+streams-2  | 2026-12-20T20:29:22.572912678Z     Processor: create-postings (stores: [])
+streams-2  | 2026-12-20T20:29:22.572915219Z       --> postings-by-account-repartition-filter
+streams-2  | 2026-12-20T20:29:22.572916469Z       <-- new-transfers
+streams-2  | 2026-12-20T20:29:22.572917553Z     Processor: duplicates-only (stores: [])
+streams-1  | 2026-12-20T20:28:20.282365010Z       --> create-postings
+streams-1  | 2026-12-20T20:28:20.282366510Z       <-- deduplicate
+streams-1  | 2026-12-20T20:28:20.282368010Z     Processor: create-postings (stores: [])
+streams-1  | 2026-12-20T20:28:20.282369510Z       --> postings-by-account-repartition-filter
+streams-1  | 2026-12-20T20:28:20.282371093Z       <-- new-transfers
+streams-1  | 2026-12-20T20:28:20.282372593Z     Processor: duplicates-only (stores: [])
+streams-2  | 2026-12-20T20:29:22.572918678Z       --> KSTREAM-MAPVALUES-0000000002
+streams-2  | 2026-12-20T20:29:22.572919844Z       <-- deduplicate
+streams-2  | 2026-12-20T20:29:22.572923303Z     Processor: KSTREAM-MAPVALUES-0000000002 (stores: [])
+streams-2  | 2026-12-20T20:29:22.572925886Z       --> KSTREAM-SINK-0000000003
+streams-2  | 2026-12-20T20:29:22.572941386Z       <-- duplicates-only
+streams-1  | 2026-12-20T20:28:20.282374093Z       --> KSTREAM-MAPVALUES-0000000002
+streams-1  | 2026-12-20T20:28:20.282375593Z       <-- deduplicate
+streams-1  | 2026-12-20T20:28:20.282377135Z     Processor: KSTREAM-MAPVALUES-0000000002 (stores: [])
+streams-1  | 2026-12-20T20:28:20.282378635Z       --> KSTREAM-SINK-0000000003
+streams-1  | 2026-12-20T20:28:20.282380177Z       <-- duplicates-only
+streams-2  | 2026-12-20T20:29:22.572947261Z     Processor: postings-by-account-repartition-filter (stores: [])
+streams-1  | 2026-12-20T20:28:20.282381593Z     Processor: postings-by-account-repartition-filter (stores: [])
+streams-1  | 2026-12-20T20:28:20.282383218Z       --> postings-by-account-repartition-sink
+streams-1  | 2026-12-20T20:28:20.282384718Z       <-- create-postings
+streams-2  | 2026-12-20T20:29:22.572951719Z       --> postings-by-account-repartition-sink
+streams-2  | 2026-12-20T20:29:22.572957719Z       <-- create-postings
+streams-2  | 2026-12-20T20:29:22.572962553Z     Sink: KSTREAM-SINK-0000000003 (topic: alos.duplicates)
+streams-2  | 2026-12-20T20:29:22.572968636Z       <-- KSTREAM-MAPVALUES-0000000002
+streams-2  | 2026-12-20T20:29:22.572975094Z     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-2  | 2026-12-20T20:29:22.572980594Z       <-- postings-by-account-repartition-filter
+streams-1  | 2026-12-20T20:28:20.282386218Z     Sink: KSTREAM-SINK-0000000003 (topic: alos.duplicates)
+streams-1  | 2026-12-20T20:28:20.282387760Z       <-- KSTREAM-MAPVALUES-0000000002
+streams-1  | 2026-12-20T20:28:20.282389302Z     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-1  | 2026-12-20T20:28:20.282390885Z       <-- postings-by-account-repartition-filter
+streams-1  | 2026-12-20T20:28:20.282392468Z 
+streams-1  | 2026-12-20T20:28:20.282393843Z   Sub-topology: 1
+streams-2  | 2026-12-20T20:29:22.572985844Z 
+streams-2  | 2026-12-20T20:29:22.572991844Z   Sub-topology: 1
+streams-2  | 2026-12-20T20:29:22.572997803Z     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-2  | 2026-12-20T20:29:22.573003469Z       --> KSTREAM-AGGREGATE-0000000010, KSTREAM-SINK-0000000009
+streams-2  | 2026-12-20T20:29:22.573009719Z     Processor: KSTREAM-AGGREGATE-0000000010 (stores: [account-balances])
+streams-2  | 2026-12-20T20:29:22.573014969Z       --> KTABLE-TOSTREAM-0000000011
+streams-2  | 2026-12-20T20:29:22.573017261Z       <-- postings-by-account-repartition-source
+streams-2  | 2026-12-20T20:29:22.573018428Z     Processor: KTABLE-TOSTREAM-0000000011 (stores: [])
+streams-2  | 2026-12-20T20:29:22.573019594Z       --> KSTREAM-MAPVALUES-0000000012
+streams-2  | 2026-12-20T20:29:22.573020761Z       <-- KSTREAM-AGGREGATE-0000000010
+streams-2  | 2026-12-20T20:29:22.573021969Z     Processor: KSTREAM-MAPVALUES-0000000012 (stores: [])
+streams-2  | 2026-12-20T20:29:22.573023094Z       --> KSTREAM-SINK-0000000013
+streams-2  | 2026-12-20T20:29:22.573027844Z       <-- KTABLE-TOSTREAM-0000000011
+streams-2  | 2026-12-20T20:29:22.573029094Z     Sink: KSTREAM-SINK-0000000009 (topic: alos.ledger)
+streams-2  | 2026-12-20T20:29:22.573030261Z       <-- postings-by-account-repartition-source
+streams-2  | 2026-12-20T20:29:22.573031594Z     Sink: KSTREAM-SINK-0000000013 (topic: alos.balances)
+streams-2  | 2026-12-20T20:29:22.573032803Z       <-- KSTREAM-MAPVALUES-0000000012
+streams-2  | 2026-12-20T20:29:22.573033969Z 
+streams-2  | 2026-12-20T20:29:22.573035053Z 
+streams-2  | 2026-12-20T20:29:23.085987803Z Состояние приложения: CREATED -> REBALANCING
+streams-2  | 2026-12-20T20:29:24.979029054Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T20:29:25.410506554Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T20:29:25.427534221Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-4: оффсеты 758..758
+streams-1  | 2026-12-20T20:28:20.282395385Z     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-1  | 2026-12-20T20:28:20.282396968Z       --> KSTREAM-AGGREGATE-0000000010, KSTREAM-SINK-0000000009
+streams-2  | 2026-12-20T20:29:25.528422096Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-4 завершено: 0 записей
+streams-2  | 2026-12-20T20:29:25.539382596Z Восстановление account-balances из transfers-alos-account-balances-changelog-2: оффсеты 0..1368
+streams-1  | 2026-12-20T20:28:20.282424927Z     Processor: KSTREAM-AGGREGATE-0000000010 (stores: [account-balances])
+streams-1  | 2026-12-20T20:28:20.282427468Z       --> KTABLE-TOSTREAM-0000000011
+streams-1  | 2026-12-20T20:28:20.282428718Z       <-- postings-by-account-repartition-source
+streams-2  | 2026-12-20T20:29:25.539638804Z Восстановление account-balances из transfers-alos-account-balances-changelog-4: оффсеты 1000..1536
+streams-2  | 2026-12-20T20:29:25.539645679Z Восстановление account-balances из transfers-alos-account-balances-changelog-0: оффсеты 0..1664
+streams-1  | 2026-12-20T20:28:20.282429885Z     Processor: KTABLE-TOSTREAM-0000000011 (stores: [])
+streams-1  | 2026-12-20T20:28:20.282431093Z       --> KSTREAM-MAPVALUES-0000000012
+streams-1  | 2026-12-20T20:28:20.282432260Z       <-- KSTREAM-AGGREGATE-0000000010
+streams-1  | 2026-12-20T20:28:20.282433468Z     Processor: KSTREAM-MAPVALUES-0000000012 (stores: [])
+streams-1  | 2026-12-20T20:28:20.282434677Z       --> KSTREAM-SINK-0000000013
+streams-1  | 2026-12-20T20:28:20.282435843Z       <-- KTABLE-TOSTREAM-0000000011
+streams-1  | 2026-12-20T20:28:20.282437052Z     Sink: KSTREAM-SINK-0000000009 (topic: alos.ledger)
+streams-1  | 2026-12-20T20:28:20.282438218Z       <-- postings-by-account-repartition-source
+streams-1  | 2026-12-20T20:28:20.282439468Z     Sink: KSTREAM-SINK-0000000013 (topic: alos.balances)
+streams-1  | 2026-12-20T20:28:20.282440677Z       <-- KSTREAM-MAPVALUES-0000000012
+streams-2  | 2026-12-20T20:29:25.540138346Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-2: оффсеты 739..739
+streams-2  | 2026-12-20T20:29:25.540147638Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-0: оффсеты 0..758
+streams-2  | 2026-12-20T20:29:25.546472471Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-2 завершено: 0 записей
+streams-2  | 2026-12-20T20:29:25.548856221Z Восстановление account-balances из transfers-alos-account-balances-changelog-2 завершено: 1368 записей
+streams-2  | 2026-12-20T20:29:25.554298429Z Восстановление account-balances из transfers-alos-account-balances-changelog-0 завершено: 1664 записей
+streams-2  | 2026-12-20T20:29:25.556768221Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-0 завершено: 758 записей
+streams-2  | 2026-12-20T20:29:25.768461263Z Восстановление account-balances из transfers-alos-account-balances-changelog-4 завершено: 536 записей
+streams-1  | 2026-12-20T20:28:20.282441885Z 
+streams-1  | 2026-12-20T20:28:20.282442968Z 
+streams-1  | 2026-12-20T20:28:20.804371594Z Состояние приложения: CREATED -> REBALANCING
+streams-2  | 2026-12-20T20:29:25.770460388Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:28:22.610899386Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:28:23.134341970Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T20:28:23.155415428Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-1: оффсеты 0..355
+streams-1  | 2026-12-20T20:28:23.155574053Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-3: оффсеты 0..306
+streams-1  | 2026-12-20T20:28:23.176705636Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-3 завершено: 306 записей
+streams-1  | 2026-12-20T20:28:23.181188636Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-5: оффсеты 329..329
+streams-1  | 2026-12-20T20:28:23.382242678Z Восстановление account-balances из transfers-alos-account-balances-changelog-1: оффсеты 0..931
+streams-1  | 2026-12-20T20:28:23.382909428Z Восстановление account-balances из transfers-alos-account-balances-changelog-3: оффсеты 772..772
+streams-1  | 2026-12-20T20:28:23.382935387Z Восстановление account-balances из transfers-alos-account-balances-changelog-5: оффсеты 0..647
+streams-1  | 2026-12-20T20:28:23.385597470Z Восстановление account-balances из transfers-alos-account-balances-changelog-3 завершено: 0 записей
+streams-1  | 2026-12-20T20:28:23.385901762Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-5 завершено: 0 записей
+streams-1  | 2026-12-20T20:28:23.403196595Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-1 завершено: 355 записей
+streams-1  | 2026-12-20T20:28:23.409453053Z Восстановление account-balances из transfers-alos-account-balances-changelog-1 завершено: 931 записей
+streams-1  | 2026-12-20T20:28:23.411981137Z Восстановление account-balances из transfers-alos-account-balances-changelog-5 завершено: 647 записей
+streams-1  | 2026-12-20T20:28:23.485103678Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:29:12.832345215Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T20:29:12.845621798Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-2: оффсеты 0..583
+streams-1  | 2026-12-20T20:29:12.930398590Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-2 завершено: 583 записей
+streams-1  | 2026-12-20T20:29:12.934996548Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-4: оффсеты 0..588
+streams-1  | 2026-12-20T20:29:13.342772382Z Восстановление account-balances из transfers-alos-account-balances-changelog-2: оффсеты 0..1068
+streams-1  | 2026-12-20T20:29:13.342944340Z Восстановление account-balances из transfers-alos-account-balances-changelog-0: оффсеты 0..1321
+streams-1  | 2026-12-20T20:29:13.343088632Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-0: оффсеты 0..615
+streams-1  | 2026-12-20T20:29:13.343137048Z Восстановление account-balances из transfers-alos-account-balances-changelog-4: оффсеты 0..1192
+streams-1  | 2026-12-20T20:29:13.349424715Z Восстановление account-balances из transfers-alos-account-balances-changelog-4 завершено: 1192 записей
+streams-1  | 2026-12-20T20:29:13.395440590Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-4 завершено: 588 записей
+streams-1  | 2026-12-20T20:29:13.399946215Z Восстановление account-balances из transfers-alos-account-balances-changelog-0 завершено: 1321 записей
+streams-1  | 2026-12-20T20:29:13.442768132Z Восстановление seen-transfers из transfers-alos-seen-transfers-changelog-0 завершено: 615 записей
+streams-1  | 2026-12-20T20:29:13.450102923Z Восстановление account-balances из transfers-alos-account-balances-changelog-2 завершено: 1068 записей
+streams-1  | 2026-12-20T20:29:13.454864465Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:29:24.689312929Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T20:29:24.899128054Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T20:29:24.997564846Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T20:29:25.001004679Z Состояние приложения: REBALANCING -> RUNNING
